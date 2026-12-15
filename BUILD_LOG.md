@@ -4,3 +4,52 @@
 **Learned:** Vitest 5 requires `@types/node` v22+, which conflicted with Next's default pin. Also learned Next.js 16 generates `LayoutProps` into `.next/types/`, so CI needs `next typegen` before `tsc --noEmit`.
 **Stuck on:** CI `typecheck` failed on `Cannot find name 'LayoutProps'` on a fresh checkout; fixed by updating the `typecheck` script to `next typegen && tsc --noEmit`.
 **Tomorrow:** Replace the 2-model prototype with a verified 6-provider pricing catalog (`PRICING_SOURCES.md` and `MODEL_TIERS.md`), build the deterministic cost engine with ordered non-double-counted levers, and write 5+ unit tests.
+
+# Day 2 – Cost Engine & Pricing Documentation
+
+Date: 2026-12-16
+
+## Completed
+
+- Created centralized model data structure in src/data/models.ts.
+- Defined six supported provider IDs:
+  OpenAI, Anthropic, Gemini, Mistral, DeepSeek and Groq.
+- Added initial OpenAI model entries: GPT-4o and GPT-4o Mini.
+- Implemented deterministic cost calculations in src/lib/costEngine.ts.
+- Added model downgrade savings calculation.
+- Added prompt caching savings calculation.
+- Added batch pricing calculation.
+- Added routing savings calculation.
+- Added 20% committed capacity assumption.
+- Implemented sequential optimization to prevent double-counting.
+- Created PRICING_SOURCES.md.
+- Created MODEL_TIERS.md.
+- Added cost engine unit tests.
+
+## Testing
+
+- Vitest: 10 tests passed.
+- Test files: 2 passed.
+- No-double-counting test: passed.
+- Invalid percentage validation: passed.
+- Zero workload validation: passed.
+
+## Technical Notes
+
+- Currency: USD.
+- Token prices: USD per million tokens.
+- Cost calculations are deterministic.
+- No external AI API calls are required.
+- Provider pricing must be individually verified before production use.
+
+## Remaining Work
+
+- Populate and verify model entries for all six providers.
+- Complete final typecheck and production build.
+- Integrate the catalog with the workload form.
+
+## Outcome
+
+The initial deterministic cost engine and its test suite
+are implemented. The full six-provider pricing catalog
+remains in progress.
