@@ -53,3 +53,38 @@ Date: 2026-12-16
 The initial deterministic cost engine and its test suite
 are implemented. The full six-provider pricing catalog
 remains in progress.
+
+## Day 3 – Multi-Workload Intake and AI Analysis
+
+### Completed
+- Implemented a multi-workload input form.
+- Added workload creation and removal.
+- Added independent usage inputs for each workload.
+- Implemented localStorage persistence.
+- Created `/api/intake` using Next.js API routes.
+- Added Zod validation for incoming workload data.
+- Integrated Google Gemini using the Google Gen AI SDK.
+- Added structured AI response validation using Zod.
+- Added a 10-second AI request timeout.
+- Added per-IP rate limiting.
+- Added a 10 KB request body limit.
+- Implemented manual fallback when AI analysis fails.
+- Added AI schema validation tests.
+- Created PROMPTS.md.
+
+### Security and Reliability
+- API key stored in `.env.local`.
+- API key excluded through `.gitignore`.
+- Request body size validation.
+- Input validation using Zod.
+- AI timeout and fallback handling.
+
+### Testing
+- TypeScript typecheck passed.
+- Existing unit tests passed.
+- Three AI schema validation tests passed.
+- Gemini API integration tested successfully.
+- Frontend workload submission tested successfully.
+
+### Notes
+The current in-memory rate limiter is suitable for development but requires shared persistent storage for reliable production enforcement.
