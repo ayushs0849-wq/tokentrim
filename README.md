@@ -100,3 +100,7 @@ To deploy your own instance:
 3. **Deterministic cost calculations:** Financial calculations are handled by regular application code rather than an LLM, making the estimates reproducible and easier to test.
 4. **Supabase:** Chosen for managed PostgreSQL storage, structured report data, and server-side database access without building a custom database backend.
 5. **Graceful AI fallback:** The application can still save submitted workloads when AI analysis is temporarily unavailable.
+
+
+##If "npm" commands don't work try "npm.cmd" it should work
+
