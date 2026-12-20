@@ -26,9 +26,6 @@ Add at least three genuine screenshots of the deployed application.
 | Results and cost breakdown | `docs/screenshots/results.png` |
 | Public shareable report | `docs/screenshots/report.png` |
 
-## Demo Video
-
-**Demo:** `[Add your demo video link here]`
 
 ## Tech Stack
 
@@ -62,9 +59,9 @@ npm install
 Create a `.env.local` file in the project root:
 
 ```env
-GEMINI_API_KEY=your_gemini_api_key
-SUPABASE_URL=your_supabase_project_url
-SUPABASE_SECRET_KEY=your_supabase_secret_key
+GEMINI_API_KEY=_gemini_api_key
+SUPABASE_URL=supabase_project_url
+SUPABASE_SECRET_KEY=supabase_secret_key
 ```
 
 Keep these values private. Never commit `.env.local` or expose the Supabase secret key in client-side code.
