@@ -5,9 +5,9 @@
 **Stuck on:** CI `typecheck` failed on `Cannot find name 'LayoutProps'` on a fresh checkout; fixed by updating the `typecheck` script to `next typegen && tsc --noEmit`.
 **Tomorrow:** Replace the 2-model prototype with a verified 6-provider pricing catalog (`PRICING_SOURCES.md` and `MODEL_TIERS.md`), build the deterministic cost engine with ordered non-double-counted levers, and write 5+ unit tests.
 
-# Day 2 – Cost Engine & Pricing Documentation
+# Day 2 – Cost Engine & Pricing Documentation 2026-12-16
 
-Date: 2026-12-16
+**Hours worked:** 3.0
 
 ## Completed
 
@@ -54,8 +54,8 @@ The initial deterministic cost engine and its test suite
 are implemented. The full six-provider pricing catalog
 remains in progress.
 
-## Day 3 – Multi-Workload Intake and AI Analysis
-
+## Day 3 – Multi-Workload Intake and AI Analysis 2026-12-16
+**Hours worked:** 3.0
 ### Completed
 - Implemented a multi-workload input form.
 - Added workload creation and removal.
@@ -88,3 +88,14 @@ remains in progress.
 
 ### Notes
 The current in-memory rate limiter is suitable for development but requires shared persistent storage for reliable production enforcement.
+## Day 4 — 2026-12-18
+
+**Hours worked:** [4.00]
+
+**Shipped today:** Expanded the TokenTrim results dashboard with monthly cost estimates, optimized costs, potential monthly savings, annual savings, per-workload cost breakdowns, and comparison of three lowest-cost models. Created a Supabase project with `leads` and `reports` tables, enabled Row Level Security, configured the server-side Supabase client, implemented the `/api/reports` endpoint, added lead capture and report-saving functionality, built a public shareable report page at `/reports/[id]`, and implemented dynamic Open Graph image generation.
+
+**Learned:** How to integrate Supabase with Next.js using a server-side client, store structured report data using PostgreSQL JSONB, separate private lead information from public report data, build dynamic report routes, and generate Open Graph images using Next.js.
+
+**Stuck on:** The lead-capture form was not visible during the latest manual test and needs further verification. The Open Graph image still needs visual verification. Gemini intake occasionally falls back when AI analysis is unavailable. Resend email integration is still pending.
+
+**Tomorrow:** Begin customer conversations and document feedback. Continue product improvements, complete pending report-sharing and email functionality, and work on the GTM and unit economics documentation.

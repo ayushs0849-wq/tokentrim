@@ -1,36 +1,105 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TokenTrim
 
-## Getting Started
+TokenTrim is an AI-assisted LLM cost analysis tool that helps developers and early-stage founders estimate their monthly API spending and identify potential savings through lower-cost model alternatives. It provides workload-level cost estimates, AI-assisted analysis, and shareable reports without requiring users to create an account.
 
-First, run the development server:
+**Live application:** https://tokentrim-pi.vercel.app/
+
+## Features
+
+- Multi-workload cost estimation.
+- Model catalog covering OpenAI, Anthropic, Google Gemini, Mistral, DeepSeek, and Groq.
+- Cost comparison between the selected model and a lower-cost alternative from the same provider.
+- AI-assisted workload analysis with Gemini.
+- Workload persistence using browser local storage.
+- Lead capture and report storage using Supabase.
+- Public shareable report pages.
+- Dynamic Open Graph images for report sharing.
+- Input validation and graceful AI-analysis fallback.
+
+## Screenshots
+
+Add at least three genuine screenshots of the deployed application.
+
+| Screenshot | File |
+|---|---|
+| Homepage and workload input | `docs/screenshots/homepage.png` |
+| Results and cost breakdown | `docs/screenshots/results.png` |
+| Public shareable report | `docs/screenshots/report.png` |
+
+## Demo Video
+
+**Demo:** `[Add your demo video link here]`
+
+## Tech Stack
+
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+- Supabase (PostgreSQL)
+- Google Gemini API
+- Zod
+- Vitest
+- Vercel
+
+## Quick Start
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/ayushs0849-wq/tokentrim.git
+cd tokentrim
+```
+
+### 2. Install dependencies
+
+```bash
+npm install
+```
+
+### 3. Configure environment variables
+
+Create a `.env.local` file in the project root:
+
+```env
+GEMINI_API_KEY=your_gemini_api_key
+SUPABASE_URL=your_supabase_project_url
+SUPABASE_SECRET_KEY=your_supabase_secret_key
+```
+
+Keep these values private. Never commit `.env.local` or expose the Supabase secret key in client-side code.
+
+### 4. Run the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 5. Run checks
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npx tsc --noEmit
+npm test
+npm run build
+```
 
-## Learn More
+## Deployment
 
-To learn more about Next.js, take a look at the following resources:
+TokenTrim is deployed on Vercel.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+To deploy your own instance:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Import the GitHub repository into Vercel.
+2. Configure the three environment variables in Vercel project settings.
+3. Deploy the application.
+4. Verify the workload analysis and report-saving flows.
 
-## Deploy on Vercel
+## Decisions and Trade-offs
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. **Next.js:** Chosen for its React-based frontend and server-side API routes, allowing AI and database operations to remain on the server.
+2. **TypeScript:** Used to improve type safety and reduce errors across workload data, cost calculations, and API responses.
+3. **Deterministic cost calculations:** Financial calculations are handled by regular application code rather than an LLM, making the estimates reproducible and easier to test.
+4. **Supabase:** Chosen for managed PostgreSQL storage, structured report data, and server-side database access without building a custom database backend.
+5. **Graceful AI fallback:** The application can still save submitted workloads when AI analysis is temporarily unavailable.
